@@ -15,8 +15,8 @@ describe('Problem Tools', () => {
     vi.restoreAllMocks();
   });
 
-  it('should export all 7 tools', () => {
-    expect(problemTools.length).toBe(7);
+  it('should export all 8 tools', () => {
+    expect(problemTools.length).toBe(8);
     const names = problemTools.map(t => t.tool.name);
     expect(names).toEqual([
       'glpi_search_problems',
@@ -25,6 +25,7 @@ describe('Problem Tools', () => {
       'glpi_create_problem',
       'glpi_update_problem',
       'glpi_add_problem_followup',
+      'glpi_add_problem_solution',
       'glpi_get_problem_stats'
     ]);
   });

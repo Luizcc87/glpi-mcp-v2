@@ -15,8 +15,8 @@ describe('Change Tools', () => {
     vi.restoreAllMocks();
   });
 
-  it('should export all 7 tools', () => {
-    expect(changeTools.length).toBe(7);
+  it('should export all 8 tools', () => {
+    expect(changeTools.length).toBe(8);
     const names = changeTools.map(t => t.tool.name);
     expect(names).toEqual([
       'glpi_search_changes',
@@ -25,6 +25,7 @@ describe('Change Tools', () => {
       'glpi_create_change',
       'glpi_update_change',
       'glpi_add_change_followup',
+      'glpi_add_change_solution',
       'glpi_get_change_stats'
     ]);
   });
@@ -100,6 +101,30 @@ describe('Change Tools', () => {
     });
     const parsed = JSON.parse(result.content[0].text);
     expect(parsed.id).toBe(100);
+  });
+
+  it('glpi_add_change_solution should post to Timeline/Solution', async () => {
+    const solTool = changeTools.find(t => t.tool.name === 'glpi_add_change_solution');
+    vi.mocked(client.glpiRequest).mockResolvedValueOnce({ id: 200 });
+
+    const result = await solTool!.handler({ id: 1, content: 'Resolvido' });
+
+    expect(client.glpiRequest).toHaveBeenCalledWith('POST', '/Assistance/Change/1/Timeline/Solution', {
+      body: { itemtype: 'Change', items_id: 1, content: 'Resolvido' }
+    });
+    const parsed = JSON.parse(result.content[0].text);
+    expect(parsed.id).toBe(200);
+  });
+
+  it('glpi_add_change_solution should include solutiontypes_id when given', async () => {
+    const solTool = changeTools.find(t => t.tool.name === 'glpi_add_change_solution');
+    vi.mocked(client.glpiRequest).mockResolvedValueOnce({ id: 201 });
+
+    await solTool!.handler({ id: 1, content: 'Resolvido', solutiontypes_id: 3 });
+
+    expect(client.glpiRequest).toHaveBeenCalledWith('POST', '/Assistance/Change/1/Timeline/Solution', {
+      body: { itemtype: 'Change', items_id: 1, content: 'Resolvido', solutiontypes_id: 3 }
+    });
   });
 
   it('glpi_get_change_stats should call stats endpoint', async () => {

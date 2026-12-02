@@ -9,7 +9,7 @@ How to query and operate the GLPI MCP server and deliver in-depth ITSM analysis 
 
 ## Architecture & API Protocol
 
-The server acts as a unified gateway supporting 41 tools:
+The server acts as a unified gateway supporting 47 tools:
 - **API v2 (High-Level REST API via OAuth2)**: Handles Tickets, Problems, Changes, Assets (hardware), Users/Groups, Plugins, and Statistics. Uses named fields, RSQL filtering, and inlined timelines.
 - **API v1 (Legacy REST API via App-Token & User-Token)**:
   - **Knowledge Base** (`glpi_search_knowbase`, `glpi_get_knowbase_item`, `glpi_search_faq`): GLPI High-Level API versions < 2.2.0 lack knowledge base controllers (returning 404).
@@ -39,6 +39,7 @@ Pick the tool that precisely matches the question:
 | **Changes** | Search or list RFCs / changes | `glpi_search_changes` | Tracks infrastructure change management. |
 | **Changes** | Full change context & timeline | `glpi_get_change` | Inlines change `timeline`. |
 | **Changes** | Create / update change | `glpi_create_change`, `glpi_update_change` | Change request lifecycle. |
+| **Tickets / Problems / Changes** | Post the Solution to CLOSE an item | `glpi_add_ticket_solution`, `glpi_add_problem_solution`, `glpi_add_change_solution` | Creates the Solution on the timeline and moves status to solved/applied. A `status` PATCH via `glpi_update_*` does NOT resolve it. |
 | **Knowledge Base** | Search KB articles | `glpi_search_knowbase` | Uses API v1. Supports `filter`, `start`, `limit`. |
 | **Knowledge Base** | Read full article content | `glpi_get_knowbase_item` | Uses API v1. Returns full HTML/text content (`answer`). |
 | **Knowledge Base** | Search FAQ / Quick self-service | `glpi_search_faq` | Uses API v1 (`is_faq=1`). Query before creating a ticket. |

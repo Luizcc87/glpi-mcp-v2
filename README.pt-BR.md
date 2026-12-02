@@ -16,8 +16,8 @@ Adaptados para a nova API GLPI v2.3 (OAuth2). Agradecimento aos autores originai
 
 ## 🚀 Funcionalidades (Tools)
 
-São providas **41 ferramentas** focadas em produtividade, incluindo:
-- **Assistance**: Criação, atualização, busca (com filtros RSQL) e leitura completa (incluindo timeline em 1 request) de Tickets, Problems e Changes. Estatísticas e adição de follow-ups.
+São providas **47 ferramentas** focadas em produtividade, incluindo:
+- **Assistance**: Criação, atualização, busca (com filtros RSQL) e leitura completa (incluindo timeline em 1 request) de Tickets, Problems e Changes. Estatísticas, adição de follow-ups e **postagem de Solução** (`glpi_add_ticket_solution` / `glpi_add_problem_solution` / `glpi_add_change_solution`), que cria a Solução na timeline e move o status para resolvido/aplicado — necessário para FECHAR o item (um PATCH de status em `glpi_update_*` não resolve).
 - **Projects (API v1)**: Gestão de projetos, tarefas, equipe e vínculos ITIL — `glpi_search_projects`, `glpi_get_project`, `glpi_create_project`, `glpi_update_project`, `glpi_create_project_task`, `glpi_update_project_task`, `glpi_link_project_itil`, `glpi_link_task_ticket`, `glpi_add_project_team` e `glpi_list_project_states` (sem tools de exclusão).
 - **Knowledgebase (API v1)**: Busca e leitura de artigos, incluindo FAQ.
 - **Assets**: Listagem e leitura de Computers (com flag para inclusão de specs detalhadas e softwares instalados via API v1).
@@ -70,7 +70,7 @@ Para usar essas tools, defina as variáveis opcionais:
 
 ### Modo Somente Leitura (`GLPI_MCP_MODE`)
 Controla se o servidor MCP expõe operações de escrita no GLPI:
-- `GLPI_MCP_MODE=write` (**padrão**): habilita todas as 41 tools (leitura e escrita).
+- `GLPI_MCP_MODE=write` (**padrão**): habilita todas as 47 tools (leitura e escrita).
 - `GLPI_MCP_MODE=read`: modo somente leitura. `tools/list` omite todas as tools de escrita (`glpi_create_*`, `glpi_update_*`, `glpi_add_*`, `glpi_link_*`, `glpi_delete_*`) e qualquer chamada direta via `tools/call` a uma tool de escrita retorna `isError: true` com a mensagem `servidor em modo somente leitura (GLPI_MCP_MODE=read)`.
 - Qualquer outro valor em `GLPI_MCP_MODE` lança erro imediatamente na criação do servidor.
 

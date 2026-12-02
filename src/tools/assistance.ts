@@ -149,6 +149,32 @@ export function createAssistanceTools(itemtype: Itemtype): GlpiTool[] {
         },
         {
             tool: {
+                name: `glpi_add_${prefix}_solution`,
+                description: `Posta a Solução de um ${prefix}: cria a Solução na timeline e move o status para resolvido/aplicado. Use isto para FECHAR — um PATCH de status em glpi_update_${prefix} não resolve o item.`,
+                inputSchema: {
+                    type: "object",
+                    properties: {
+                        id: { type: "number", description: `ID do ${prefix}` },
+                        content: { type: "string", description: "Texto da solução (o que foi feito)" },
+                        solutiontypes_id: { type: "number", description: "ID do tipo de solução (opcional)" }
+                    },
+                    required: ["id", "content"]
+                }
+            },
+            handler: async (args: any) => {
+                const body: any = {
+                    itemtype: itemtype,
+                    items_id: args.id,
+                    content: args.content
+                };
+                if (args.solutiontypes_id !== undefined) body.solutiontypes_id = args.solutiontypes_id;
+                const { glpiRequest } = await import('../client.js');
+                const result = await glpiRequest('POST', `/Assistance/${itemtype}/${args.id}/Timeline/Solution`, { body });
+                return { content: [{ type: "text", text: JSON.stringify(result, null, 2) }] };
+            }
+        },
+        {
+            tool: {
                 name: `glpi_get_${prefix}_stats`,
                 description: `Retorna as estatísticas de um ${prefix}.`,
                 inputSchema: {

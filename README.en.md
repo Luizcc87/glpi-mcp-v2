@@ -70,7 +70,7 @@ To use these tools, configure the optional environment variables:
 
 ### Read-Only Mode (`GLPI_MCP_MODE`)
 Controls whether the MCP server exposes write operations on GLPI:
-- `GLPI_MCP_MODE=write` (**default**): exposes all 41 tools (read and write).
+- `GLPI_MCP_MODE=write` (**default**): exposes all 47 tools (read and write).
 - `GLPI_MCP_MODE=read`: read-only mode. `tools/list` omits all write tools (`glpi_create_*`, `glpi_update_*`, `glpi_add_*`, `glpi_link_*`, `glpi_delete_*`), and any direct `tools/call` to a write tool returns `isError: true` with the message `servidor em modo somente leitura (GLPI_MCP_MODE=read)`.
 - Any other value for `GLPI_MCP_MODE` throws an error on server creation.
 

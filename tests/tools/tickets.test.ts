@@ -15,8 +15,8 @@ describe('Ticket Tools', () => {
     vi.restoreAllMocks();
   });
 
-  it('should export all 7 tools', () => {
-    expect(ticketTools.length).toBe(7);
+  it('should export all 8 tools', () => {
+    expect(ticketTools.length).toBe(8);
     const names = ticketTools.map(t => t.tool.name);
     expect(names).toEqual([
       'glpi_search_tickets',
@@ -25,6 +25,7 @@ describe('Ticket Tools', () => {
       'glpi_create_ticket',
       'glpi_update_ticket',
       'glpi_add_ticket_followup',
+      'glpi_add_ticket_solution',
       'glpi_get_ticket_stats'
     ]);
   });

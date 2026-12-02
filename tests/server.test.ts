@@ -36,7 +36,7 @@ describe('GLPI MCP Server Integration', () => {
     vi.restoreAllMocks();
   });
 
-  it('should register and list all 41 tools in default (write) mode', async () => {
+  it('should register and list all 47 tools in default (write) mode', async () => {
     const server = createServer();
     // Use request handler for ListTools
     const handlers = (server as any)._requestHandlers;
@@ -44,34 +44,37 @@ describe('GLPI MCP Server Integration', () => {
     expect(listHandler).toBeDefined();
 
     const result = await listHandler({ method: 'tools/list', params: {} });
-    expect(result.tools).toHaveLength(44);
+    expect(result.tools).toHaveLength(47);
 
     const toolNames = result.tools.map((t: any) => t.name);
-    // Assistance: Ticket (7)
+    // Assistance: Ticket (8)
     expect(toolNames).toContain('glpi_search_tickets');
     expect(toolNames).toContain('glpi_get_ticket');
     expect(toolNames).toContain('glpi_get_ticket_timeline');
     expect(toolNames).toContain('glpi_create_ticket');
     expect(toolNames).toContain('glpi_update_ticket');
     expect(toolNames).toContain('glpi_add_ticket_followup');
+    expect(toolNames).toContain('glpi_add_ticket_solution');
     expect(toolNames).toContain('glpi_get_ticket_stats');
 
-    // Assistance: Problem (7)
+    // Assistance: Problem (8)
     expect(toolNames).toContain('glpi_search_problems');
     expect(toolNames).toContain('glpi_get_problem');
     expect(toolNames).toContain('glpi_get_problem_timeline');
     expect(toolNames).toContain('glpi_create_problem');
     expect(toolNames).toContain('glpi_update_problem');
     expect(toolNames).toContain('glpi_add_problem_followup');
+    expect(toolNames).toContain('glpi_add_problem_solution');
     expect(toolNames).toContain('glpi_get_problem_stats');
 
-    // Assistance: Change (7)
+    // Assistance: Change (8)
     expect(toolNames).toContain('glpi_search_changes');
     expect(toolNames).toContain('glpi_get_change');
     expect(toolNames).toContain('glpi_get_change_timeline');
     expect(toolNames).toContain('glpi_create_change');
     expect(toolNames).toContain('glpi_update_change');
     expect(toolNames).toContain('glpi_add_change_followup');
+    expect(toolNames).toContain('glpi_add_change_solution');
     expect(toolNames).toContain('glpi_get_change_stats');
 
     // Knowledgebase (6)
